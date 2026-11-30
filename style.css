@@ -1,3 +1,20 @@
+:root {
+    --page: #1E1B3A;
+    --shell: #9B7EDE;
+    --shell-dark: #5E3FA8;
+    --screen: #DDE6FF;
+    --ink: #2A2358;
+    --button: 	#FFB347;
+    --danger: #FF5C5C;
+}
+
+body {
+    background-color: var(--page);
+    font-family: "Lucida Console", "Courier New", monospace;
+    color: var(--ink);
+    font-size: 0.7rem;
+}
+
 .hidden {
     display: none !important;
 }
@@ -6,16 +23,25 @@
     display: flex;
     flex-direction: column;
     justify-self: center;
-    border: 1px solid black;
-    border-radius: 15px;
     width: 500px;
     height: 150px;
+
+    background: var(--shell);
+    border: 2px solid var(--shell-dark);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
 }
 
 #start-screen-top {
     text-align: center;
-    border-bottom: 1px solid black;
     margin: 0;
+
+    border-bottom: 2px solid var(--shell-dark);
+    background: var(--shell-dark);
+    border-top-left-radius:  15px;
+    border-top-right-radius: 15px;
+    color: white;
 }
 
 #start-screen-top h3 {
@@ -38,6 +64,34 @@
     height: 25px;
     box-sizing: border-box;
     padding: 4px 8px;
+
+    background: var(--screen);
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    font-family: inherit;
+    color: var(--ink);
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+}
+
+#start-button {
+    padding: 8px 12px;
+    
+    font-family: inherit;
+    background: var(--button);
+    border: 3px solid var(--shell-dark);
+    border-radius: 8px;
+    box-shadow: 0 4px 0 var(--shell-dark);
+    cursor: pointer;
+}
+
+#start-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shell-dark);
+}
+
+#name-error {
+    text-align: center;
+    color: red;
 }
 
 #start-screen-bottom {
@@ -51,16 +105,16 @@
     padding-top: 15px;
 }
 
-#name-error {
-    text-align: center;
-    color: red;
-}
-
-
 #reset-button {
-    color: red;
     display: flex;
     justify-self: end;
+
+    color: var(--danger);
+    font-family: inherit;
+    background: white;
+    border: 3px solid var(--danger);
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 #console {
@@ -71,26 +125,58 @@
     align-items: center;
     width: 600px;
     height: 650px;
-    border: solid 1px black;
-    border-radius: 15px;
+
+    background: var(--shell);
+    border: 4px solid var(--shell-dark);
+    border-radius: 25px;
+    /* make box-shadow later */
+}
+
+#pet-name {
+    margin-bottom: 20px;
 }
 
 #main-screen {
     width: 550px;
     height: 275px;
-    border: solid 1px black;
+    position: relative;
+
+    background: var(--screen);
+    border: 5px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+#pet-age-label {
+    position: absolute;
+    top: 40px;
+    right: 150px;
+    margin: 0;
 }
 
 #pet {
     display: flex;
     justify-self: center;
+
+    image-rendering: pixelated;
+    animation: bounce 1s steps(2) infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-6px); }
 }
 
 #divider {
     width: 600px;
     margin-top: 10px;
     margin-bottom: 10px;
-    border: solid 1px black;
+
+    background: linear-gradient(var(--shell-dark), #6348a2);
+    border: none;
+    height: 8px;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(255, 255, 255, 0.4);
 }
 
 #console-bottom {
@@ -99,10 +185,15 @@
 }
 
 #info-screen {
-    padding: 10px;
+    padding: 8px;
     width: 400px;
     height: 225px;
-    border: solid 1px black;
+
+    background: var(--screen);
+    border: 5px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
 }
 
 .bar-text {
@@ -112,21 +203,30 @@
 .bar {
     width: 100%;
     height: 20px;
-    border: solid 1px gray;
-    border-radius: 5px;
     overflow: hidden;
     position: relative;
+
+    background: rgba(255, 255, 255, 0.4);
+    border: 3px solid var(--ink);
+    border-radius: 4px;
 }
 
 .bar-fill {
     width: 50%;
     height: 100%;
-    background-color: green;
     transition: width 0.3s;
+
+    background-color: #4caf50;
 }
 
 .critical {
-    background-color: red;
+    background-color: var(--danger);
+    animation: pulse 0.8s infinite;
+}
+
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
 }
 
 .bar-percentage {
@@ -134,13 +234,30 @@
     left: 5px;
     top: 50%;
     transform: translateY(-50%);
+
+    font-size: 0.75rem;
+    color: var(--ink);
 }
 
 .button-style {
-    height: 2.5em;
-    width: 2.5em;
+    height: 3em;
+    width: 3em;
     border-radius: 50%;
     margin: 5px;
+
+    font-family: "Lucida Console", "Courier New", monospace;
+    background: var(--button);
+    border: 3px solid var(--shell-dark);
+    cursor: pointer;
+}
+
+.button-style:hover {
+    filter: brightness(1.1);
+}
+
+.button-style:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shell-dark);
 }
 
 .buttons-left {
