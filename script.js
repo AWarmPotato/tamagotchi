@@ -25,6 +25,8 @@ const resetButton = document.getElementById("reset-button");
 const startScreen = document.getElementById("start-screen");
 const gameConsole = document.getElementById("console");
 
+const petStatus = document.getElementById("pet-status");
+
 const cleanButton =  document.getElementById("clean-button");
 const medicineButton = document.getElementById("medicine-button");
 
@@ -89,6 +91,16 @@ function restartGame() {
     render();
 }
 
+function getMood() {
+    if (pet.hunger <= CRITICAL_LIMIT) {
+        return "Hungry";
+    }   else if (pet.happiness <= CRITICAL_LIMIT) {
+        return "Sad";
+    }   else {
+        return "Happy";
+    }
+}
+
 //render the bars and make them red at 30 or lower
 function render() {
     const finalName = document.getElementById("pet-name");
@@ -111,6 +123,9 @@ function render() {
     }   else {
         happinessBar.classList.remove("critical");
     }
+
+    const mood = getMood();
+    petStatus.textContent = mood;
 }
 
 render();
@@ -134,3 +149,4 @@ function play() {
     pet.happiness = clamp(pet.happiness + PLAY_VALUE);
     render();
 }
+
