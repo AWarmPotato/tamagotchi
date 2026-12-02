@@ -26,6 +26,9 @@ const startScreen = document.getElementById("start-screen");
 const gameConsole = document.getElementById("console");
 
 const petStatus = document.getElementById("pet-status");
+const petSprite = document.getElementById("pet-sprite");
+
+const petDiv = document.getElementById("pet-sprite");
 
 const cleanButton =  document.getElementById("clean-button");
 const medicineButton = document.getElementById("medicine-button");
@@ -91,13 +94,28 @@ function restartGame() {
     render();
 }
 
+function drawPet(mood) {
+    const sprite = PET_SPRITES[mood];
+
+    petDiv.replaceChildren();
+
+    for (const row of sprite) {
+        for (const pixel of row) {
+            const pixelDiv = document.createElement("div");
+            pixelDiv.classList.add("pixel");
+            pixelDiv.style.backgroundColor = PALETTE[pixel];
+            petDiv.appendChild(pixelDiv);
+        }
+    }
+}
+
 function getMood() {
     if (pet.hunger <= CRITICAL_LIMIT) {
-        return "Hungry";
+        return "hungry";
     }   else if (pet.happiness <= CRITICAL_LIMIT) {
-        return "Sad";
+        return "sad";
     }   else {
-        return "Happy";
+        return "happy";
     }
 }
 
@@ -125,6 +143,7 @@ function render() {
     }
 
     const mood = getMood();
+    drawPet(mood);
     petStatus.textContent = mood;
 }
 

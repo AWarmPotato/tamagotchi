@@ -156,12 +156,23 @@ body {
     margin: 0;
 }
 
-#pet {
-    display: flex;
-    justify-self: center;
+#pet-sprite {
+    display: grid;
+    grid-template-columns: repeat(32, 6px);
+    justify-content: center;
+    margin: 0 auto;
 
-    image-rendering: pixelated;
     animation: bounce 1s steps(2) infinite;
+}
+
+#pet-sprite div {
+    width: 20px;
+    height: 20px;
+}
+
+.pixel {
+    width: 6px !important;
+    height: 6px !important;
 }
 
 @keyframes bounce {
