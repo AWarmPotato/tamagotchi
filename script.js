@@ -3,7 +3,10 @@ const FEED_VALUE = 20;
 const PLAY_VALUE = 15;
 const CRITICAL_LIMIT = 30;
 
-const TICK_INTERVAL = 5000;
+const TICK_INTERVAL = 500;
+const YEAR_VALUE = 3000;
+const YEAR_COUNT = YEAR_VALUE / TICK_INTERVAL;
+
 const HUNGER_DECLINE = 2;
 const HAPPINESS_DECLINE = 2;
 
@@ -12,6 +15,8 @@ const baseState = {
     name: "",
     hunger: 100,
     happiness: 100,
+    age: 0,
+    tickCount: 0,
 };
 
 let pet = { ...baseState };
@@ -29,6 +34,7 @@ const petStatus = document.getElementById("pet-status");
 const petSprite = document.getElementById("pet-sprite");
 
 const petDiv = document.getElementById("pet-sprite");
+const petAge = document.getElementById("pet-age");
 
 const cleanButton =  document.getElementById("clean-button");
 const medicineButton = document.getElementById("medicine-button");
@@ -51,6 +57,12 @@ let gameTimer;
 function tick() {
     pet.hunger = clamp(pet.hunger - HUNGER_DECLINE);
     pet.happiness = clamp(pet.happiness - HAPPINESS_DECLINE);
+    pet.tickCount = pet.tickCount + 1;
+
+    if (pet.tickCount >= YEAR_COUNT) {
+        pet.age = pet.age + 1;
+        pet.tickCount = 0;
+    }
     render();
 }
 
@@ -119,6 +131,14 @@ function getMood() {
     }
 }
 
+function getLifePhase() {
+    if (pet.age <= 4) {
+        return "child";
+    } else {
+        return "adult";
+    }
+}
+
 //render the bars and make them red at 30 or lower
 function render() {
     const finalName = document.getElementById("pet-name");
@@ -145,6 +165,16 @@ function render() {
     const mood = getMood();
     drawPet(mood);
     petStatus.textContent = mood;
+
+    const lifePhase = getLifePhase();
+    if (lifePhase === "child") {
+        petSprite.classList.remove("adult");
+        petSprite.classList.add("child");
+    } else {
+        petSprite.classList.remove("child");
+        petSprite.classList.add("adult");
+    }
+    petAge.textContent = pet.age;
 }
 
 render();

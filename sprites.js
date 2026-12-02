@@ -1,7 +1,7 @@
 const PALETTE = {
     ".": null,        // leeg (transparant)
     "O": "#2b2d42",   // omtrek
-    "B": "#7ed9c6",   // lichaam
+    "B": "#AC7ED9",   // lichaam
     "L": "#c8f5ea",   // buik
     "E": "#2b2d42",   // ogen / wenkbrauwen
     "W": "#ffffff",   // wit van de ogen

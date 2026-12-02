@@ -156,10 +156,20 @@ body {
     margin: 0;
 }
 
+.child {
+    --pixel-size: 4px;
+}
+
+.adult {
+    --pixel-size: 6px;
+}
+
 #pet-sprite {
     display: grid;
-    grid-template-columns: repeat(32, 6px);
+    grid-template-columns: repeat(32, var(--pixel-size));
     justify-content: center;
+    align-content: end;
+    height: 192px;
     margin: 0 auto;
 
     animation: bounce 1s steps(2) infinite;
@@ -171,8 +181,8 @@ body {
 }
 
 .pixel {
-    width: 6px !important;
-    height: 6px !important;
+    width: var(--pixel-size) !important;
+    height: var(--pixel-size) !important;
 }
 
 @keyframes bounce {
