@@ -12,6 +12,7 @@ const DIRT_INCREASE_TIME = 20000;
 const DIRT_COUNT = DIRT_INCREASE_TIME / TICK_INTERVAL;
 
 const DIRT_LIMIT = 50;
+const DIRT_HEALTH_DECLINE = 1;
 
 const HUNGER_DECLINE = 2;
 const HAPPINESS_DECLINE = 2;
@@ -94,7 +95,11 @@ function tick() {
         pet.tickCount2 = 0;
     }
 
-    console.log(pet.dirt);
+    if (pet.dirt >= DIRT_LIMIT) {
+        pet.health = clamp(pet.health - DIRT_HEALTH_DECLINE);
+    }
+
+    console.log("pet.dirt = " + pet.dirt);
     render();
 }
 
