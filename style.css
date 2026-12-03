@@ -199,6 +199,14 @@ body {
     50% { transform: translateY(-6px); }
 }
 
+#poop {
+    position: absolute;
+    top: 140px;
+    left: 330px;
+
+    height: 90px
+}
+
 #divider {
     width: 600px;
     margin-top: 10px;

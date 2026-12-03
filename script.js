@@ -4,8 +4,14 @@ const PLAY_VALUE = 15;
 const CRITICAL_LIMIT = 30;
 
 const TICK_INTERVAL = 5000;
-const YEAR_VALUE = 30000;
-const YEAR_COUNT = YEAR_VALUE / TICK_INTERVAL;
+const YEAR_INCREASE_TIME = 30000;
+const YEAR_COUNT = YEAR_INCREASE_TIME / TICK_INTERVAL;
+
+const DIRT_VALUE = 10;
+const DIRT_INCREASE_TIME = 20000;
+const DIRT_COUNT = DIRT_INCREASE_TIME / TICK_INTERVAL;
+
+const DIRT_LIMIT = 50;
 
 const HUNGER_DECLINE = 2;
 const HAPPINESS_DECLINE = 2;
@@ -18,7 +24,9 @@ const baseState = {
     happiness: 100,
     health: 100,
     age: 0,
+    dirt: 0,
     tickCount: 0,
+    tickCount2: 0,
     isDead: false,
 };
 
@@ -39,6 +47,8 @@ const petSprite = document.getElementById("pet-sprite");
 
 const petDiv = document.getElementById("pet-sprite");
 const petAge = document.getElementById("pet-age");
+
+const petPoop = document.getElementById("poop");
 
 const cleanButton =  document.getElementById("clean-button");
 const medicineButton = document.getElementById("medicine-button");
@@ -77,6 +87,14 @@ function tick() {
         pet.age = pet.age + 1;
         pet.tickCount = 0;
     }
+
+    pet.tickCount2 = pet.tickCount2 + 1;
+    if (pet.tickCount2 >= DIRT_COUNT) {
+        pet.dirt = clamp(pet.dirt + DIRT_VALUE);
+        pet.tickCount2 = 0;
+    }
+
+    console.log(pet.dirt);
     render();
 }
 
@@ -188,6 +206,12 @@ function render() {
         healthBar.classList.remove("critical");
     }
 
+    if (pet.dirt >= DIRT_LIMIT) {
+        petPoop.classList.remove("hidden");
+    } else {
+        petPoop.classList.add("hidden");
+    }
+
     const mood = getMood();
     drawPet(mood);
     petStatus.textContent = mood;
@@ -213,15 +237,37 @@ function clamp(value) {
 //feed button and play button
 feedButton.addEventListener("click", feed);
 playButton.addEventListener("click", play);
+cleanButton.addEventListener("click", clean);
 
 
 function feed() {
+    if (pet.isDead === true) {
+        return
+    }
+
     pet.hunger = clamp(pet.hunger + FEED_VALUE);
     render();
 }
 
 function play() {
+    if (pet.isDead === true) {
+        return
+    }
+
     pet.happiness = clamp(pet.happiness + PLAY_VALUE);
+    render();
+}
+
+function clean() {
+    if (pet.isDead === true) {
+        return
+    }
+    
+    if (pet.dirt >= DIRT_LIMIT) {
+        pet.dirt = 0;
+    } else {
+        return
+    }
     render();
 }
 
