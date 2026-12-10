@@ -207,6 +207,17 @@ body {
     height: 90px
 }
 
+#skull {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    top: 15%;
+    z-index: 10;
+
+
+    height: 90px
+}
+
 #divider {
     width: 600px;
     margin-top: 10px;
@@ -298,6 +309,7 @@ body {
     transform: translateY(3px);
     box-shadow: 0 1px 0 var(--shell-dark);
 }
+
 
 .buttons-left {
     margin-top: 25px;

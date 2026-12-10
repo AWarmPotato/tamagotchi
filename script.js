@@ -11,6 +11,11 @@ const DIRT_VALUE = 10;
 const DIRT_INCREASE_TIME = 20000;
 const DIRT_COUNT = DIRT_INCREASE_TIME / TICK_INTERVAL;
 
+const HUNGER_SICK = 10;
+const DIRT_SICK = 80;
+const HEALTH_TIME = 30000;
+const HEALTH_PROTECTION_COUNT = HEALTH_TIME / TICK_INTERVAL;
+
 const DIRT_LIMIT = 50;
 const DIRT_HEALTH_DECLINE = 1;
 
@@ -28,7 +33,9 @@ const baseState = {
     dirt: 0,
     tickCount: 0,
     tickCount2: 0,
+    protectionTicks: 0,
     isDead: false,
+    isSick: false,
 };
 
 let pet = { ...baseState };
@@ -50,6 +57,7 @@ const petDiv = document.getElementById("pet-sprite");
 const petAge = document.getElementById("pet-age");
 
 const petPoop = document.getElementById("poop");
+const sickIcon = document.getElementById("skull");
 
 const cleanButton =  document.getElementById("clean-button");
 const medicineButton = document.getElementById("medicine-button");
@@ -77,12 +85,6 @@ function tick() {
         pet.health = clamp(pet.health - HEALTH_DECLINE);
     }
 
-    if (pet.health <= 0) {
-        pet.isDead = true;
-        clearInterval(gameTimer);
-        deathScreen.classList.remove("hidden");
-    }
-
     pet.tickCount = pet.tickCount + 1;
     if (pet.tickCount >= YEAR_COUNT) {
         pet.age = pet.age + 1;
@@ -99,7 +101,20 @@ function tick() {
         pet.health = clamp(pet.health - DIRT_HEALTH_DECLINE);
     }
 
-    console.log("pet.dirt = " + pet.dirt);
+    if (pet.protectionTicks > 0) {
+        pet.protectionTicks = pet.protectionTicks - 1;
+    } else {
+        if (pet.hunger <= HUNGER_SICK || pet.dirt >= DIRT_SICK) {
+            pet.isSick = true;
+        }
+    } 
+
+    if (pet.health <= 0) {
+        pet.isDead = true;
+        clearInterval(gameTimer);
+        deathScreen.classList.remove("hidden");
+    }
+
     render();
 }
 
@@ -217,6 +232,12 @@ function render() {
         petPoop.classList.add("hidden");
     }
 
+    if (pet.isSick === true) {
+        sickIcon.classList.remove("hidden");
+    } else {
+        sickIcon.classList.add("hidden");
+    }
+
     const mood = getMood();
     drawPet(mood);
     petStatus.textContent = mood;
@@ -243,6 +264,9 @@ function clamp(value) {
 feedButton.addEventListener("click", feed);
 playButton.addEventListener("click", play);
 cleanButton.addEventListener("click", clean);
+
+medicineButton.addEventListener("click", medicine);
+
 
 
 function feed() {
@@ -273,6 +297,21 @@ function clean() {
     } else {
         return
     }
+    render();
+}
+
+function medicine() {
+    if (pet.isDead === true) {
+        return
+    }
+
+    if (pet.isSick === false) {
+        return
+    }
+
+
+    pet.isSick = false;
+    pet.protectionTicks = HEALTH_PROTECTION_COUNT;
     render();
 }
 
